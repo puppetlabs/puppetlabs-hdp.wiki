@@ -160,7 +160,7 @@ It is possible to use custom certificates, see the steps that Puppet has defined
 #### Enable TLS using puppet-managed certs on the frontend:
 ```
 class { 'hdp::app_stack':
-  dns_name     => 'http://hdp-app.example.com',
+  dns_name     => '<http://hdp-app.example.com>',
   ui_use_tls   => true,
   ui_key_file  => $profile::ssl::hdp_keyfile,
   ui_cert_file => $profile::ssl::hdp_full_chain,
@@ -170,7 +170,7 @@ class { 'hdp::app_stack':
 #### Enable TLS using manually managed certs on the frontend:
 ```
 class { 'hdp::app_stack':
-  dns_name                     => 'http://hdp-app.example.com',
+  dns_name                     => '<http://hdp-app.example.com>',
   ui_use_tls                   => true,
   ui_cert_files_puppet_managed => false,
   ui_key_file                  => '/etc/pki/private/hdp-app.key',
