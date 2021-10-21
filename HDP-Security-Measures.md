@@ -155,9 +155,26 @@ The user interface will be served on ports 80, 443, and 9092. These can be modif
  ```
 
 ### Custom Certificates
-It is possible to use custom certificates, see the steps that Puppet has defined [here](https://puppet.com/docs/pe/2021.3/use_a_custom_ssl_cert_for_the_console.html) and the custom configurations for the HDP module [here](https://github.com/puppetlabs/puppetlabs-hdp/blob/main/REFERENCE.md#enable-tls-using-manually-managed-certs-on-the-frontend). 
+It is possible to use custom certificates, see the steps that Puppet has defined [here](https://puppet.com/docs/pe/2021.3/use_a_custom_ssl_cert_for_the_console.html) or these custom configurations for the HDP module: 
 
+#### Enable TLS using puppet-managed certs on the frontend:
+```
+class { 'hdp::app_stack':
+  dns_name     => 'http://hdp-app.example.com',
+  ui_use_tls   => true,
+  ui_key_file  => $profile::ssl::hdp_keyfile,
+  ui_cert_file => $profile::ssl::hdp_full_chain,
+}
+```
 
-
-
+#### Enable TLS using manually managed certs on the frontend:
+```
+class { 'hdp::app_stack':
+  dns_name                     => 'http://hdp-app.example.com',
+  ui_use_tls                   => true,
+  ui_cert_files_puppet_managed => false,
+  ui_key_file                  => '/etc/pki/private/hdp-app.key',
+  ui_cert_file                 => '/etc/pki/certs/full-chain.crt',
+}
+```
 
